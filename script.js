@@ -145,9 +145,6 @@ function createCard(track, currentContextPlaylist) {
             <p>${track.subtitle}</p>
         </div>
         <div class="track-actions">
-            <button class="action-btn share-btn" title="مشاركة" onclick="shareTrack(event, '${track.title}', '${track.src}')">
-                <i class="fas fa-share-alt"></i>
-            </button>
             <button class="action-btn fav-btn ${isFav ? 'active' : ''}" title="إضافة للمفضلة" onclick="toggleFavorite(event, '${track.id}')">
                 <i class="${isFav ? 'fas' : 'far'} fa-heart"></i>
             </button>
@@ -194,26 +191,6 @@ searchInput.addEventListener('input', (e) => {
     const text = e.target.value.trim();
     initGrids(text);
 });
-
-// Share Track
-window.shareTrack = async (event, title, src) => {
-    event.stopPropagation();
-    if (navigator.share) {
-        try {
-            await navigator.share({
-                title: 'استمع إلى ' + title,
-                text: 'تلاوة خاشعة بصوت الشيخ أحمد السعيد مندور',
-                url: window.location.href 
-            });
-        } catch (err) {
-            console.log('Share failed:', err);
-        }
-    } else {
-        // Fallback: Copy to clipboard
-        navigator.clipboard.writeText(window.location.href);
-        alert('تم نسخ رابط الموقع!');
-    }
-};
 
 // Load Track
 function loadTrack(index, trackId, resumeTime = 0) {
