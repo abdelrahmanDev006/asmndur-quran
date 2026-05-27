@@ -1,0 +1,21 @@
+{
+  "name": "الشيخ أحمد السعيد مندور",
+  "short_name": "أحمد مندور",
+  "description": "استمع إلى أعذب التلاوات القرآنية والأدعية",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fcf9f2",
+  "theme_color": "#145e3f",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/192x192/145e3f/c4a47c?text=A",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://via.placeholder.com/512x512/145e3f/c4a47c?text=A",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
